@@ -49,7 +49,7 @@ export function createHandler({fetcher=fetch,cache=null}={}){
           try{return [kind,await client.list(canon,kind,type==='overview'?{limit:5,sort:'recent'}:opts)]}
           catch(e){return [kind,{error:error(e)}]}
         })));
-        return html(dashboard(profile,result,{kind:type,sort:opts?.sort||'recent',cursor:opts?.cursor||null}));
+        return html(dashboard(profile,result,{kind:type,sort:opts?.sort||'recent',cursor:opts?.cursor||null,limit:opts?.limit||12}));
       }
       const detail=parseRepo(path);
       if(detail){await limit(env,request);return html(repoView(await client.repo(...detail)))}
