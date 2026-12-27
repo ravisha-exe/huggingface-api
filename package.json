@@ -1,0 +1,12 @@
+{
+  "name": "huggingface-api",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Public Hugging Face Hub profile explorer and REST API",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check src/api.js && node --check src/web.js && node --check src/style.js && node --check src/worker.js",
+    "test": "node --test test/api.test.js"
+  }
+}
